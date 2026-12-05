@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="broadsheet">
+  <title>Aramaic Dialects in Bar Bahlul’s Lexicon — Rubens Duval’s Prefaces (1888–1901)</title>
+
+  <!-- Broadsheet Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <!-- Syriac (Idiqlat + Noto Sans Syriac fallback) & Arabic Script Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Idiqlat&family=Noto+Sans+Syriac:wght@400;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Leaflet Vector Basemap CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;               /* warm ivory newsprint */
+      --surface-container-low: #efe8da;    /* deeper newsprint: secondary buttons, subtle panels */
+      --surface-container: #e6ddcc;        /* rare filled panel */
+      --surface-container-high: #ddd2be;   /* hover on filled panels, selected rows */
+
+      /* Ink */
+      --on-surface: #1a1817;               /* newsprint black */
+      --on-surface-variant: #4d4845;       /* grey ink */
+
+      /* Rules */
+      --outline: #33302e;                  /* ink rules */
+      --outline-variant: #cdc3b2;          /* column hairlines and gridlines */
+
+      /* Accents */
+      --primary: #990f3d;                  /* claret */
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;        /* pale claret wash */
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;                /* teal (on --background only) */
+      --tertiary: #0f5499;                 /* oxford blue */
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;                   /* claret — Middle Tigris & Highlands */
+      --data-2: #0d7680;                   /* teal — Babylonia & Persian Gulf */
+      --data-3: #0f5499;                   /* oxford blue — Upper Mesopotamia (Jazira) */
+      --data-4: #9a6312;                   /* ochre — Upper Euphrates & Levant */
+      --data-context: #bfb5a4;             /* context marks & gridlines */
+
+      /* Map surface tokens */
+      --map-water: #dfe7ea;
+      --map-land: #efe8da;
+      --map-border: #b3a794;
+      --map-halo: rgba(153, 15, 61, 0.14);
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+      --font-syriac: 'Idiqlat', 'Noto Sans Syriac', serif;
+      --font-arabic: 'Noto Sans Arabic', serif;
+
+      /* Shape (Broadsheet squareness) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Dashboard Type Scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      font-optical-sizing: auto;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead (Broadsheet Treatment 1 & 2) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-line .masthead-desk {
+      color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Key Figures Hairline Row (Broadsheet Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      padding-top: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-block: var(--space-xs);
+    }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+
+    /* Section Headers (Broadsheet Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-standfirst {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Bare Teal Tags (Broadsheet Treatment 5) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Script Typography Helpers (Non-Latin & RTL) */
+    .syr {
+      font-family: var(--font-syriac);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+    .arb {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.6;
+    }
+    .grc {
+      font-family: var(--font-body);
+      font-style: normal;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Controls Toolbar */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.2fr) minmax(180px, 0.8fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .text-input:hover, .select-input:hover {
+      background-color: var(--surface-container-low);
+    }
+    .text-input:focus-visible, .select-input:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Region Filter Row */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-ink);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary,
+    .btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled),
+    .btn[aria-pressed="true"]:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .swatch-sq {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1px solid var(--on-surface);
+    }
+    .swatch-tigris { background-color: var(--data-1); }
+    .swatch-babylon { background-color: var(--data-2); }
+    .swatch-jazira { background-color: var(--data-3); }
+    .swatch-levant { background-color: var(--data-4); }
+
+    .results-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Atlas + Inspector Grid */
+    .atlas-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-md);
+    }
+    .map-pane {
+      padding-right: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+    .inspector-pane {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #dialect-map {
+      width: 100%;
+      height: 500px;
+      min-height: 460px;
+      background-color: var(--map-water);
+      border: 1px solid var(--outline);
+      position: relative;
+      z-index: 1;
+    }
+    .leaflet-container {
+      background-color: var(--map-water);
+      font-family: var(--font-body);
+    }
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      border-radius: var(--rounded) !important;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      box-shadow: none !important;
+    }
+    .leaflet-popup-content {
+      margin: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+    }
+    .leaflet-control-attribution {
+      background: var(--background) !important;
+      color: var(--on-surface-variant) !important;
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .locus-mark {
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--on-surface);
+      background-color: var(--background);
+      display: inline-block;
+    }
+
+    /* Inspector Panel */
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-ink);
+    }
+    .inspector-index {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+      line-height: 1.12;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .inspector-latin {
+      font-family: var(--font-body);
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .script-showcase {
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .script-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .script-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .syriac-display {
+      font-size: 1.45rem;
+      color: var(--on-surface);
+      text-align: right;
+    }
+    .arabic-display {
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    .meta-dl {
+      margin: 0;
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .meta-row dt {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .meta-row dd {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .citations-block {
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+    .citation-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .col-cite {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    .col-cite-note {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .editorial-note {
+      padding-block: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .inspector-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule-ink);
+    }
+
+    /* Catalog Section */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .dialect-card {
+      container-type: inline-size;
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dialect-card:hover {
+      background-color: var(--surface-container-low);
+    }
+    .dialect-card.is-selected {
+      background-color: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .dialect-card.is-selected .tag {
+      color: var(--on-primary-container);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .card-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .card-latin {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .card-scripts {
+      padding-block: var(--space-xs);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .card-syr {
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+    .card-arb {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card-cites {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-action {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Concordance Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    tbody tr.is-selected {
+      background-color: var(--primary-container);
+    }
+    th.num, td.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      padding: var(--space-xl) var(--space-lg);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      background-color: var(--surface-container-low);
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Philological Apparatus & Frequency Chart */
+    .apparatus-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .apparatus-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .apparatus-col + .apparatus-col {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+    .chart-container {
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) 38px;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-column);
+      cursor: pointer;
+      background: transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      width: 100%;
+      text-align: left;
+    }
+    .bar-row:hover {
+      background-color: var(--surface-container-low);
+    }
+    .bar-row.is-selected {
+      background-color: var(--primary-container);
+    }
+    .bar-name {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 12px;
+      background: transparent;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-count {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--on-surface);
+    }
+
+    .prose-block p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sigla-table-wrap {
+      margin-top: var(--space-md);
+    }
+
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .colophon p {
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Hidden utility */
+    .is-hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .atlas-workspace {
+        grid-template-columns: 1fr;
+      }
+      .map-pane {
+        padding-right: 0;
+      }
+      .inspector-pane {
+        border-left: 0;
+        border-top: var(--rule-ink);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+      .apparatus-grid {
+        grid-template-columns: 1fr;
+      }
+      .apparatus-col {
+        padding-right: 0;
+      }
+      .apparatus-col + .apparatus-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+      #dialect-map {
+        height: 380px;
+        min-height: 360px;
+      }
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .bar-row {
+        grid-template-columns: 130px minmax(0, 1fr) 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-desk">Lexicon Syriacum · Prooemium Cap. IV</span>
+        <span>Hassan Bar Bahlul (fl. 963 CE) · Ed. Rubens Duval, Parisiis 1888–1901</span>
+      </div>
+      <div style="padding-top: var(--space-md);">
+        <h1>Aramaic Dialects in Bar Bahlul’s Lexicon</h1>
+        <p class="lede">
+          An interactive geographic atlas and philological catalog of the sixteen regional Aramaic and Arabic-contact vernaculars documented in Section IV of Rubens Duval’s Latin <em>Prooemium</em> to the tenth-century Syriac–Arabic lexicon of Ḥasan bar Bahlul al-Awānī al-Ṭirhānī.
+        </p>
+      </div>
+
+      <!-- KEY FIGURES -->
+      <div class="columns" aria-label="Corpus summary metrics">
+        <div>
+          <span class="kpi-label">Documented Dialects</span>
+          <div class="kpi-value" id="kpi-dialects">16</div>
+          <span class="kpi-delta">Babylonia to Palestine</span>
+        </div>
+        <div>
+          <span class="kpi-label">Column Citations</span>
+          <div class="kpi-value" id="kpi-citations">88</div>
+          <span class="kpi-delta">Duval Folio Col. : Line</span>
+        </div>
+        <div>
+          <span class="kpi-label">Script Witnesses</span>
+          <div class="kpi-value">3</div>
+          <span class="kpi-delta">Syriac · Arabic · Greek</span>
+        </div>
+        <div>
+          <span class="kpi-label">Collated Codices</span>
+          <div class="kpi-value">13+</div>
+          <span class="kpi-delta">Nestorian · Jacobite · Mixed</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE ATLAS & DIALECT INSPECTOR -->
+    <section class="section-open" aria-labelledby="atlas-heading">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Section I · Geographic Atlas &amp; Entry Inspector</span>
+          <h2 id="atlas-heading">Dialect Geography Across the Near East</h2>
+          <p class="section-standfirst">
+            Filter by macro-region or search across English, Latin, Syriac (<span class="syr" lang="syr">ܣܘܪܝܝܐ</span>), Arabic (<span class="arb" lang="ar">عربي</span>), and column references. Select any map marker or catalog entry to inspect its full apparatus.
+          </p>
+        </div>
+      </div>
+
+      <!-- Search & Secondary Filter Controls -->
+      <div class="controls-bar">
+        <div class="field-group">
+          <label for="search-input" class="field-label">Search Dialect, Script, Place, or Column</label>
+          <input
+            type="search"
+            id="search-input"
+            class="text-input"
+            placeholder="Try Tirhan, 768, Sawād, ܠܥܠ, or Kirkuk…"
+            oninput="handleSearchInput(this.value)"
+          >
+        </div>
+        <div class="field-group">
+          <label for="script-filter" class="field-label">Attestation &amp; Frequency Filter</label>
+          <select id="script-filter" class="select-input" onchange="handleScriptFilter(this.value)">
+            <option value="all">All 16 Dialects</option>
+            <option value="syriac">Syriac Script Attested</option>
+            <option value="arabic">Arabic Glosses Attested</option>
+            <option value="frequent">High Frequency (5+ Citations)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label" aria-hidden="true">&nbsp;</span>
+          <button type="button" id="reset-filters-btn" class="btn" onclick="resetAllFilters()">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Macro-Region Filter Buttons -->
+      <div class="filter-strip">
+        <div class="btn-row" role="group" aria-label="Filter by historical macro-region">
+          <button type="button" class="btn" id="reg-all" aria-pressed="true" onclick="setRegionFilter('all')">
+            All Regions (16)
+          </button>
+          <button type="button" class="btn" id="reg-babylonia" aria-pressed="false" onclick="setRegionFilter('babylonia')">
+            <span class="swatch-sq swatch-babylon" aria-hidden="true"></span>
+            Babylonia &amp; Gulf (4)
+          </button>
+          <button type="button" class="btn" id="reg-tigris" aria-pressed="false" onclick="setRegionFilter('tigris')">
+            <span class="swatch-sq swatch-tigris" aria-hidden="true"></span>
+            Middle Tigris &amp; Highlands (4)
+          </button>
+          <button type="button" class="btn" id="reg-jazira" aria-pressed="false" onclick="setRegionFilter('jazira')">
+            <span class="swatch-sq swatch-jazira" aria-hidden="true"></span>
+            Upper Mesopotamia (5)
+          </button>
+          <button type="button" class="btn" id="reg-levant" aria-pressed="false" onclick="setRegionFilter('levant')">
+            <span class="swatch-sq swatch-levant" aria-hidden="true"></span>
+            Euphrates &amp; Levant (3)
+          </button>
+        </div>
+        <div class="results-status" id="results-status" aria-live="polite">Showing 16 of 16 dialects</div>
+      </div>
+
+      <!-- Map + Inspector Split -->
+      <div class="atlas-workspace">
+        <div class="map-pane">
+          <div id="dialect-map" role="region" aria-label="Interactive vector map of the 16 Aramaic dialects"></div>
+          <div class="map-legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="swatch-sq swatch-babylon" aria-hidden="true"></span> Babylonia &amp; Gulf</span>
+              <span class="legend-item"><span class="swatch-sq swatch-tigris" aria-hidden="true"></span> Middle Tigris</span>
+              <span class="legend-item"><span class="swatch-sq swatch-jazira" aria-hidden="true"></span> Jazira</span>
+              <span class="legend-item"><span class="swatch-sq swatch-levant" aria-hidden="true"></span> Euphrates &amp; Levant</span>
+              <span class="legend-item"><span class="locus-mark" aria-hidden="true"></span> Baghdad (Compilation Locus)</span>
+            </div>
+            <span>Boundaries: Natural Earth 50m (public domain)</span>
+          </div>
+        </div>
+
+        <!-- Adjacent Dialect Inspector -->
+        <aside class="inspector-pane" id="inspector-pane" aria-live="polite">
+          <div>
+            <div class="inspector-header">
+              <div>
+                <span class="tag" id="insp-region-tag">Middle Tigris &amp; Highlands</span>
+                <h3 class="inspector-title" id="insp-title">Tagrīt or Ṭirhān</h3>
+                <p class="inspector-latin" id="insp-latin">Dialectus Tagritana seu Tirhanaea</p>
+              </div>
+              <span class="inspector-index" id="insp-index">06 / 16</span>
+            </div>
+
+            <div class="script-showcase" id="insp-scripts">
+              <!-- Populated dynamically -->
+            </div>
+
+            <dl class="meta-dl">
+              <div class="meta-row">
+                <dt>Historical Region</dt>
+                <dd id="insp-hist-region"></dd>
+              </div>
+              <div class="meta-row">
+                <dt>Modern Location</dt>
+                <dd id="insp-modern"></dd>
+              </div>
+              <div class="meta-row">
+                <dt>Coordinates</dt>
+                <dd id="insp-coords" style="font-family: var(--font-label); font-variant-numeric: tabular-nums;"></dd>
+              </div>
+            </dl>
+
+            <div class="citations-block">
+              <span class="field-label" id="insp-cite-heading">Lexicon Citations (Col. : Line)</span>
+              <div class="citation-list" id="insp-citations"></div>
+            </div>
+
+            <div class="editorial-note" id="insp-editorial"></div>
+          </div>
+
+          <div class="inspector-nav">
+            <button type="button" class="btn" id="prev-dialect-btn" onclick="stepDialect(-1)">← Previous Dialect</button>
+            <button type="button" class="btn" id="center-map-btn" onclick="focusSelectedOnMap()">Center Map</button>
+            <button type="button" class="btn" id="next-dialect-btn" onclick="stepDialect(1)">Next Dialect →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FULL CATALOG & CONCORDANCE -->
+    <section class="section-open" aria-labelledby="catalog-heading">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Section II · Complete Dialect Catalog</span>
+          <h2 id="catalog-heading">Sixteen Regional Vernaculars in Duval’s Order</h2>
+          <p class="section-standfirst">
+            Duval’s <em>Prooemium</em> arranges the dialects geographically from southern Babylonia and the Gulf northward along the Tigris and across Upper Mesopotamia to Syria and Palestine.
+          </p>
+        </div>
+        <div class="catalog-controls" role="group" aria-label="Catalog display mode">
+          <button type="button" class="btn" id="view-cards-btn" aria-pressed="true" onclick="setCatalogView('cards')">Editorial Cards</button>
+          <button type="button" class="btn" id="view-table-btn" aria-pressed="false" onclick="setCatalogView('table')">Concordance Table</button>
+        </div>
+      </div>
+
+      <!-- Cards View -->
+      <div id="catalog-cards" class="card-grid"></div>
+
+      <!-- Table View -->
+      <div id="catalog-table-wrap" class="table-wrap is-hidden">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>English &amp; Latin Title</th>
+              <th>Syriac &amp; Arabic Attestations</th>
+              <th>Macro-Region</th>
+              <th>Modern Vicinity</th>
+              <th class="num">Citations</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="catalog-empty" class="empty-state is-hidden">
+        <p id="empty-reason">No Aramaic dialects match your current search query and active filters.</p>
+        <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Show All 16 Dialects</button>
+      </div>
+    </section>
+
+    <!-- PHILOLOGICAL & HISTORICAL APPARATUS -->
+    <section class="section-open" aria-labelledby="apparatus-heading">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Section III · Philological &amp; Editorial Context</span>
+          <h2 id="apparatus-heading">Lexicographical Genesis, Citation Density &amp; Scribal Sigla</h2>
+        </div>
+      </div>
+
+      <div class="apparatus-grid">
+        <!-- Left: Citation Frequency Chart -->
+        <div class="apparatus-col">
+          <h3>Explicit Citations in Section IV by Dialect</h3>
+          <p class="section-standfirst">
+            Bar Bahlul’s native Tirhān/Takrīt dialect and the neighboring East-Tigris highlands account for nearly half of all 88 column references listed in Duval’s dialect inventory. Click any bar to inspect that dialect.
+          </p>
+          <div class="chart-container" id="citation-chart" role="list" aria-label="Dialect citation count chart"></div>
+        </div>
+
+        <!-- Right: Editorial & Manuscript History -->
+        <div class="apparatus-col prose-block">
+          <h3>Why Baghdad Scholars Documented Aramaic Vernaculars</h3>
+          <p>
+            After the ninth century CE, as Arabic became the dominant spoken tongue across Mesopotamia and severed Syriac Christians from ancestral speech, Baghdad’s medical and scholarly circle—launched by George Bokhtišoʿ of Gundēšāpur (785 CE) and carried forward by Ḥunayn ibn Isḥāq, Išoʿ of Merv (Zachariah), Išoʿ bar ʿAli, and Ḥenanišoʿ bar Serošway—compiled bilingual glossaries to preserve homographs, Greek scientific loanwords, and living regional Aramaic expressions.
+          </p>
+          <p>
+            Composing his compilation around <strong>963 CE</strong> in Baghdad (<em>Arsacid Babylon, city of peace</em>), Ḥasan bar Bahlul hailed from Awānā near Tikrīt in the Nestorian diocese of Ṭirhān, giving particular prominence to phrases introduced as <em>“as we say in Tikrīt”</em> (<span class="syr" lang="syr">ܠܘܬܢ ܒܬܓܪܝܬ</span>) or <em>“in our speech”</em> (<span class="syr" lang="syr">ܒܡܡܠܠܢ</span>).
+          </p>
+          <p>
+            Rubens Duval collated thirteen primary codices across three manuscript families—Eastern Nestorian (<em>BRSSs</em>, led by <em>Ss</em> of 1214 CE), Western Jacobite and Maronite (<em>CHFM</em> plus Paris Syr. 318 <em>P</em> of 1886 CE), and Mixed Bar ʿAli/Bar Bahlul copies (<em>ABbBbbBbbbL</em>)—preserving MS <em>H</em>’s Syrian Arabic vocalizations (e.g., <span class="arb" lang="ar">حِصرِم</span> pointed <span class="arb" lang="ar">حُصْرُم</span> at 67:3, 189:7, 191:2) while flagging later interpolations.
+          </p>
+
+          <div class="sigla-table-wrap">
+            <span class="field-label">Bar Bahlul’s Manuscript &amp; Source Abbreviations (Prefaces, p. vi &amp; xi)</span>
+            <table>
+              <thead>
+                <tr>
+                  <th>Abbreviation</th>
+                  <th>Expanded Syriac / Arabic</th>
+                  <th>Editorial Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="syr" lang="syr">ܨ</span> / <span class="syr" lang="syr">ܒܨ</span></td>
+                  <td><span class="syr" lang="syr">ܨܚܚܐ</span> / <span class="syr" lang="syr">ܒܨܚܚܐ</span></td>
+                  <td>Manuscript copy / “in a certain manuscript”</td>
+                </tr>
+                <tr>
+                  <td><span class="syr" lang="syr">ܒܨ ܙ</span></td>
+                  <td><span class="syr" lang="syr">ܒܨܚܚܐ ܕܙܟܪܝܐ</span></td>
+                  <td>In a manuscript of Zachariah (Išoʿ of Merv)</td>
+                </tr>
+                <tr>
+                  <td><span class="syr" lang="syr">ܒܨ ܚ</span> / <span class="syr" lang="syr">ܒܨ ܛ</span></td>
+                  <td><span class="syr" lang="syr">ܚܬܝܬܐ</span> / <span class="syr" lang="syr">ܛܒܐ</span></td>
+                  <td>In an accurate manuscript / in a good manuscript</td>
+                </tr>
+                <tr>
+                  <td><span class="syr" lang="syr">ܚ ܘ</span> / <span class="syr" lang="syr">ܣ ܘ</span></td>
+                  <td><span class="syr" lang="syr">ܚܘܢܝܢ</span> / <span class="syr" lang="syr">ܣܘܪܝܐܝܬ</span></td>
+                  <td>Ḥunayn ibn Isḥāq / “in Syriac”</td>
+                </tr>
+                <tr>
+                  <td><span class="syr" lang="syr">ܠܡ</span> / <span class="arb" lang="ar">زعم</span></td>
+                  <td>Syriac / Arabic marker</td>
+                  <td>Ḥunayn’s uncertainty tag (“thus” / “he contends”)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <p>
+        <strong>Sources:</strong> Grounded in Rubens Duval, <em>Lexicon Syriacum auctore Hassano bar Bahlule</em>, Vol. I (<em>Praefatio Fasciculi Primi</em>, June 1888, pp. i–vi) and Vol. III (<em>Tomus Tertius: Introductio et Indices</em>, Imprimerie Nationale / Ernest Leroux, Paris, 1901, <em>Prooemium</em> § I–VI, esp. § IV <em>De dialectis aramaeis in lexico citatis</em>, pp. xxiv–xxv), together with the English translation of Duval’s prefaces. Geographic map boundaries from Natural Earth 50m (public domain) via World Atlas TopoJSON.
+      </p>
+      <span style="font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
+        16 Dialects · 88 Citations · Paris 1888–1901
+      </span>
+    </footer>
+  </div>
+
+  <!-- Scripts: Leaflet & TopoJSON Client (pinned allowlist URLs) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       DATA MODEL: 16 ARAMAIC DIALECTS FROM DUVAL'S PROOEMIUM SECTION IV
+       All strings use backtick template literals for safe apostrophe/quote handling.
+       ========================================================================= */
+    const REGIONS = {
+      babylonia: {
+        id: `babylonia`,
+        label: `Babylonia & Persian Gulf`,
+        colorToken: `--data-2`
+      },
+      tigris: {
+        id: `tigris`,
+        label: `Middle Tigris & Highlands`,
+        colorToken: `--data-1`
+      },
+      jazira: {
+        id: `jazira`,
+        label: `Upper Mesopotamia (Jazira)`,
+        colorToken: `--data-3`
+      },
+      levant: {
+        id: `levant`,
+        label: `Upper Euphrates & Levant`,
+        colorToken: `--data-4`
+      }
+    };
+
+    const DIALECTS = [
+      {
+        id: `provincial`,
+        order: 1,
+        englishName: `Provincial Dialects`,
+        latinName: `Dialectus provincialis`,
+        greekEquiv: `διάλεκτος τῶν ἐπιχωρίων (Larsow); γλῶσσα ἐπιχώριος (Lagarde)`,
+        region: `babylonia`,
+        syriacForms: [
+          `ܠܫܢܐ ܐܬܪܝܐ`,
+          `ܠܫܢܐ ܐܬܪܝܐ ܐܘ ܐܪܒܝܐ`
+        ],
+        arabicForms: [],
+        lexicalNotes: [
+          `<span class="syr" lang="syr">ܠܫܢܐ ܐܬܪܝܐ</span> (“the provincial language”)`,
+          `507:20 — <span class="syr" lang="syr">ܠܫܢܐ ܐܬܪܝܐ ܐܘ ܐܪܒܝܐ</span> (“the provincial language or Arabic”)`,
+          `2077:6 — <span class="syr" lang="syr">ܠܫܢܐ ܐܬܪܝܐ ܘܐܘܪܗܝܐ</span> (paired with Edessene)`
+        ],
+        citations: [`188:10`, `228:3`, `438:4`, `507:20`, `575:10`, `875:5/7`, `2030:13`, `2077:6`],
+        historicalRegion: `Southern Babylonia & Arabic Iraq (rural vernacular of the lower Mesopotamian plain).`,
+        modernLocation: `Central and Southern Iraq (Lower Mesopotamia)`,
+        lat: 32.05,
+        lng: 45.35,
+        hasAreaHalo: true,
+        editorialMeta: `Duval opens Section IV with this broad category, citing Friedrich Larsow (De dialectorum linguae syriacae reliquiis, p. 22) and Paul de Lagarde (Uebersicht ueber die Bildung der Nomina, p. 39, n. 3). He notes that it denotes the popular Aramaic speech of southern Babylonia and Arabic Iraq, occasionally alternating or equated with vernacular Arabic (col. 507:20). The English translation gives 875:5 where the printed Latin Prooemium reads 875, 7.`
+      },
+      {
+        id: `beth-aramaye`,
+        order: 2,
+        englishName: `Dialect of Bēt Āramayē`,
+        latinName: `Dialectus regionis Beth-Aramaye`,
+        greekEquiv: ``,
+        region: `babylonia`,
+        syriacForms: [
+          `ܠܫܢܐ ܐܪܡܝܐ`,
+          `ܐܝܠܝܢ ܕܥ̇ܡܪܝܢ ܒܝܬ ܐ̈ܪܡܝܐ`,
+          `ܐܪܡܐܝܬ`,
+          `ܐ̈ܪܡܝܐ`
+        ],
+        arabicForms: [`السواد`],
+        lexicalNotes: [
+          `212:23; 242:5; 497:ult. — <span class="syr" lang="syr">ܠܫܢܐ ܐܪܡܝܐ</span> (“Aramaic speech”)`,
+          `668:6 — <span class="syr" lang="syr">ܐܝܠܝܢ ܕܥ̇ܡܪܝܢ ܒܝܬ ܐ̈ܪܡܝܐ</span> (“those dwelling in Bēt Āramayē”)`,
+          `1965:7 — <span class="arb" lang="ar">السواد</span> (al-Sawād)`,
+          `2056:22 — contrasted with <span class="syr" lang="syr">ܡܝܫܢܐܝܬ</span> (Mesena dialect)`
+        ],
+        citations: [`212:23`, `242:5`, `497:ult.`, `668:6`, `1377:7`, `1965:7`, `2056:22`],
+        historicalRegion: `Bēt Āramayē in northern Babylonia, called Sawād al-Kūfa (<span class="arb" lang="ar">سواد الكوفة</span>) by Arab geographers.`,
+        modernLocation: `Kufa, Babylon & Ctesiphon basin, Central Iraq`,
+        lat: 32.38,
+        lng: 44.38,
+        hasAreaHalo: false,
+        editorialMeta: `Following Theodor Nöldeke (Z.D.M.G. XXV, 114–115), Duval locates Bēt Āramayē in northern Babylonia (Arabic Sawād al-Kūfa). In column 2056:22, Bar Bahlul explicitly contrasts the usage of Bēt Āramayē (<span class="syr" lang="syr">ܐ̈ܪܡܝܐ</span>) with that of neighboring Mesena (<span class="syr" lang="syr">ܡܝܫܢܐܝܬ</span>).`
+      },
+      {
+        id: `mesena`,
+        order: 3,
+        englishName: `Dialect of Mesena`,
+        latinName: `Dialectus Mesenae`,
+        greekEquiv: ``,
+        region: `babylonia`,
+        syriacForms: [
+          `ܡܝܫܐܝܬ`,
+          `ܡܝܫܢܝܐ`,
+          `ܡܝܫܢܐܝܬ`
+        ],
+        arabicForms: [`الميسان`],
+        lexicalNotes: [
+          `101:21 — <span class="syr" lang="syr">ܡܝܫܐܝܬ</span> (“in Mesenian”)`,
+          `2056:22 — <span class="syr" lang="syr">ܡܝܫܢܝܐ</span> (Duval notes: better read <span class="syr" lang="syr">ܡܝܫܢܐܝܬ</span>)`
+        ],
+        citations: [`101:21`, `2056:22`],
+        historicalRegion: `Mesena (Mesene / Characene), called Sawād al-Baṣrā (<span class="arb" lang="ar">سواد البصرة</span>) in Arabic.`,
+        modernLocation: `Maysan & Basra marshlands, Southern Iraq`,
+        lat: 30.85,
+        lng: 47.62,
+        hasAreaHalo: false,
+        editorialMeta: `Spoken in the southern Babylonian marsh region of Mesene near the head of the Persian Gulf (Arabic Sawād al-Baṣrā, citing Nöldeke). Duval emends the reading <span class="syr" lang="syr">ܡܝܫܢܝܐ</span> at 2056:22 to the adverbial <span class="syr" lang="syr">ܡܝܫܢܐܝܬ</span>.`
+      },
+      {
+        id: `qatar`,
+        order: 4,
+        englishName: `Dialect of Qatar`,
+        latinName: `Dialectus Cataraeorum`,
+        greekEquiv: ``,
+        region: `babylonia`,
+        syriacForms: [`ܩܛ̈ܪܝܐ`],
+        arabicForms: [],
+        lexicalNotes: [
+          `734:2 — <span class="syr" lang="syr">ܩܛ̈ܪܝܐ</span> (“the Qataris / people of Bēt Qaṭrāyē”)`
+        ],
+        citations: [`734:2`],
+        historicalRegion: `Arabian littoral of the Persian Gulf (Bēt Qaṭrāyē).`,
+        modernLocation: `Qatar Peninsula, Persian Gulf Coast`,
+        lat: 25.28,
+        lng: 51.18,
+        hasAreaHalo: false,
+        editorialMeta: `Documented by a single explicit citation at column 734:2. Duval identifies the Cataraei as inhabitants along the Arabian shore of the Persian Gulf (ad ripam arabicam sinus persici), historically a notable East Syriac ecclesiastical province.`
+      },
+      {
+        id: `matarta`,
+        order: 5,
+        englishName: `Dialect of Maṭarta`,
+        latinName: `Dialectus Matartae`,
+        greekEquiv: ``,
+        region: `tigris`,
+        syriacForms: [`ܠܫܢܐ ܕܡܛܪܬܐ`],
+        arabicForms: [`مطيرة`],
+        lexicalNotes: [
+          `1752:12 — <span class="syr" lang="syr">ܠܫܢܐ ܕܡܛܪܬܐ</span> (“the dialect of Maṭarta”)`
+        ],
+        citations: [`1752:12/19`],
+        historicalRegion: `Maṭarta, tentatively identified by Duval with Arabic Maṭīra near Samarra.`,
+        modernLocation: `Near Samarra, Saladin Governorate, Iraq`,
+        lat: 34.12,
+        lng: 43.92,
+        hasAreaHalo: false,
+        editorialMeta: `Appears once in Section IV under the Syriac label <span class="syr" lang="syr">ܠܫܢܐ ܕܡܛܪܬܐ</span>. Duval queries whether it corresponds to Arabic Maṭīra (<span class="arb" lang="ar">مطيرة</span>) near Samarra (prope Samarra?). Note: the English translation prints column 1752:12, whereas the Latin Prooemium prints 1752, 19.`
+      },
+      {
+        id: `tagrit-tirhan`,
+        order: 6,
+        englishName: `Dialect of Tagrīt or Ṭirhān`,
+        latinName: `Dialectus Tagritana seu Tirhanaea`,
+        greekEquiv: ``,
+        region: `tigris`,
+        syriacForms: [
+          `ܠܘܬܢ ܒܬܓܪܝܬ`,
+          `ܒܛܝܪܗܢ`,
+          `ܡܡܠܠܐ ܕܛܝ̈ܪܗܢܝܐ`,
+          `ܒܡܡܠܠܢ`
+        ],
+        arabicForms: [
+          `عندنا بتكريت`,
+          `أهل تكريت`,
+          `بالطيرهان`,
+          `عندنا ببارمّا`
+        ],
+        lexicalNotes: [
+          `<span class="syr" lang="syr">ܠܘܬܢ ܒܬܓܪܝܬ</span> / <span class="arb" lang="ar">عندنا بتكريت</span> (“among us in Tikrīt”)`,
+          `<span class="syr" lang="syr">ܒܡܡܠܠܢ</span> (“in our speech”) · <span class="syr" lang="syr">ܛܪܝܗܢ</span> / <span class="syr" lang="syr">ܛܝܪܗܢ</span> (Ṭrīhān / Ṭirhān)`,
+          `867:17 — <span class="arb" lang="ar">عندنا ببارمّا</span> (“among us in Bārimma”, Ḥemrīn mountains)`,
+          `475:1 & 768:18 — paired with Highlands (<span class="syr" lang="syr">ܒܠܫܢܐ ܕܠܥܠ ܘܕܛܝܪܗܢ</span>)`
+        ],
+        citations: [
+          `106:15`, `192:2`, `451:1`, `498:14`, `503:7`, `514:24`, `536:9`, `733:10`,
+          `751:5`, `768:18`, `820:12`, `867:17`, `1392:11`, `1745:12`, `1784:19`, `1852:3`,
+          `1855:pen.`, `1891:7`, `1906:18`, `1916:18`, `1937:8`, `1943:7`, `1997:7`, `1999:11`,
+          `2048:6`, `2075:8`
+        ],
+        historicalRegion: `Nestorian diocese of Ṭirhān (also spelled Ṭrīhān) & Tikrīt; called Bārimma (<span class="arb" lang="ar">بارمّا</span>) in Jabal Ḥemrīn by Arab authors.`,
+        modernLocation: `Tikrit & Jabal Hamrin, Saladin Governorate, Iraq`,
+        lat: 34.61,
+        lng: 43.68,
+        hasAreaHalo: false,
+        editorialMeta: `Bar Bahlul’s own native dialect—the most heavily cited regional vernacular in his entire lexicon (26 passages selected by Duval “out of many”). Born in Awānā near Tikrīt (10 farsangs from Baghdad), Bar Bahlul frequently introduces local forms in the first-person plural (“among us,” “in our speech”). Duval notes the variant spelling <span class="syr" lang="syr">ܛܪܝܗܢ</span> (Ṭrīhān) occurs too often to be a scribal error.`
+      },
+      {
+        id: `higher-regions`,
+        order: 7,
+        englishName: `Dialect of the Higher Regions`,
+        latinName: `Dialectus regionis superioris`,
+        greekEquiv: ``,
+        region: `tigris`,
+        syriacForms: [
+          `ܠܫܢܐ ܕܠܥܠ`,
+          `ܐܬܪܐ ܥܠܝܐ`,
+          `ܣܘ̈ܪܝܝܐ ܕܠܥܠ`,
+          `ܥܡ̈ܪܝ ܛܘ̈ܪܐ`
+        ],
+        arabicForms: [
+          `اللغة العالية`,
+          `أهل قرى أسفل`
+        ],
+        lexicalNotes: [
+          `<span class="syr" lang="syr">ܠܫܢܐ ܕܠܥܠ</span> / <span class="arb" lang="ar">اللغة العالية</span> (“the dialect of the highlands”)`,
+          `475:1; 768:18 — <span class="syr" lang="syr">ܒܠܫܢܐ ܕܠܥܠ ܘܕܛܝܪܗܢ</span> (“in the dialect of the Highlands and of Ṭirhān”)`,
+          `632:24 — contrasted with <span class="arb" lang="ar">أهل قرى أسفل</span> (“inhabitants of the lower villages / plains”)`,
+          `732:14 — <span class="syr" lang="syr">ܥܡ̈ܪܝ ܛܘ̈ܪܐ</span> (“mountaineers”, near Amid / Diyarbakir)`
+        ],
+        citations: [
+          `154:21`, `265:4`, `475:1`, `520:10`, `632:24`, `732:14`, `768:18`, `769:12`,
+          `771:1`, `773:21`, `900:25`, `981:21`, `1355:20`, `1451:10`, `1752:11`
+        ],
+        historicalRegion: `Mountainous territory beyond the Tigris river situated south of the province of Bēt Garmay (contrasted with lowland plains).`,
+        modernLocation: `East-Tigris Zagros foothills south of Kirkuk, Iraq (plus note on Amid / Diyarbakir, Turkey)`,
+        lat: 34.78,
+        lng: 44.82,
+        hasAreaHalo: true,
+        editorialMeta: `The second most cited dialect group in Section IV (15 citations). Duval clarifies that “the upper region” (<span class="syr" lang="syr">ܐܬܪܐ ܥܠܝܐ</span>) refers to the mountainous tract east of the Tigris south of Bēt Garmay, whose speech is directly opposed to plains dwellers (632:24) and closely linked with Ṭirhān (475:1; 768:18). By contrast, “mountaineers” (<span class="syr" lang="syr">ܥܡ̈ܪܝ ܛܘ̈ܪܐ</span>) at 732:14 appears to designate residents near Amid (Diyarbakir).`
+      },
+      {
+        id: `beth-garmay`,
+        order: 8,
+        englishName: `Dialect of Bēt Garmay`,
+        latinName: `Dialectus provinciae Beth-Garmai`,
+        greekEquiv: ``,
+        region: `tigris`,
+        syriacForms: [
+          `ܠܫܢܐ ܓܪܡܩܝܐ`,
+          `ܒܝܬ ܓܪܡܝ`,
+          `ܓ̈ܪܡܩܐ`,
+          `ܓܪܡܩܐܝܬ`
+        ],
+        arabicForms: [`لغة الجرامقة`],
+        lexicalNotes: [
+          `<span class="syr" lang="syr">ܠܫܢܐ ܓܪܡܩܝܐ</span> (“Garmaean dialect”)`,
+          `<span class="syr" lang="syr">ܓܪܡܩܐܝܬ</span> (“in the manner of Bēt Garmay”)`,
+          `<span class="arb" lang="ar">لغة الجرامقة</span> (lughat al-Jarāmiqa)`
+        ],
+        citations: [`731:13`, `741:26`, `775:15`, `919:17`, `977:21`, `1960:4`],
+        historicalRegion: `Province of Bēt Garmay (Garama), situated east of the Tigris and south of the Lesser Zab river.`,
+        modernLocation: `Kirkuk & Lower Zab basin, Northern Iraq`,
+        lat: 35.47,
+        lng: 44.39,
+        hasAreaHalo: false,
+        editorialMeta: `Located across the Tigris immediately south of the Lesser Zab river (around ancient Karkā d-Bēt Slōk / Kirkuk). Known in Arabic lexicographical sources as the language of the Jarāmiqa (<span class="arb" lang="ar">لغة الجرامقة</span>).`
+      },
+      {
+        id: `mosul`,
+        order: 9,
+        englishName: `Dialect of Mosul`,
+        latinName: `Dialectus Mausilensis`,
+        greekEquiv: ``,
+        region: `jazira`,
+        syriacForms: [
+          `ܐܬܘ̈ܪܝܐ`,
+          `ܒܢܝ ܐܬܘܪ`,
+          `ܡܡܠܠܐ ܕܡܘܨܠ`
+        ],
+        arabicForms: [`الموصل`],
+        lexicalNotes: [
+          `192:2 — <span class="arb" lang="ar">الموصل</span> (al-Mawṣil)`,
+          `955:15 — <span class="syr" lang="syr">ܐܬܘ̈ܪܝܐ</span> (“the Assyrians”)`,
+          `1463:16 — <span class="syr" lang="syr">ܒܢܝ ܐܬܘܪ</span> (“sons of Asshur”)`,
+          `1916:9 — <span class="syr" lang="syr">ܡܡܠܠܐ ܕܡܘܨܠ</span> (“speech of Mosul”; printed <span class="syr" lang="syr">ܡܘܨܓ</span> in translation OCR)`
+        ],
+        citations: [`192:2`, `955:15`, `1463:16`, `1916:9`],
+        historicalRegion: `Assyria (Ātōr) and the city of Mosul along the upper Tigris.`,
+        modernLocation: `Mosul, Nineveh Governorate, Iraq`,
+        lat: 36.34,
+        lng: 43.13,
+        hasAreaHalo: false,
+        editorialMeta: `Bar Bahlul alternates between the classical Syriac designation of the region as Assyria (<span class="syr" lang="syr">ܐܬܘ̈ܪܝܐ</span>, <span class="syr" lang="syr">ܒܢܝ ܐܬܘܪ</span>) and the contemporary city name Mosul (<span class="syr" lang="syr">ܡܡܠܠܐ ܕܡܘܨܠ</span> / <span class="arb" lang="ar">الموصل</span>).`
+      },
+      {
+        id: `diyar-rabia`,
+        order: 10,
+        englishName: `Dialect of Diyār Rabīʿa`,
+        latinName: `Dialectus provinciae Diar-Rabia`,
+        greekEquiv: ``,
+        region: `jazira`,
+        syriacForms: [],
+        arabicForms: [`ديار ربيعة`],
+        lexicalNotes: [
+          `1392:16; 1965:7 — <span class="arb" lang="ar">ديار ربيعة</span> (Diyār Rabīʿa)`
+        ],
+        citations: [`1392:16`, `1965:7`],
+        historicalRegion: `Province of Diyār Rabīʿa, lying between Mosul and Reš ʿAynā in eastern Upper Mesopotamia.`,
+        modernLocation: `Eastern Jazira between Mosul (Iraq) and Ras al-Ayn (Syria)`,
+        lat: 36.68,
+        lng: 41.52,
+        hasAreaHalo: false,
+        editorialMeta: `Recorded under its Arabic provincial name <span class="arb" lang="ar">ديار ربيعة</span> (Diyār Rabīʿa). At 1965:7, Bar Bahlul records it alongside the Sawād (Bēt Āramayē) and Syria (1965:6) in comparative lexical notes.`
+      },
+      {
+        id: `mesopotamia`,
+        order: 11,
+        englishName: `Dialect of Mesopotamia`,
+        latinName: `Dialectus Mesopotamiae`,
+        greekEquiv: ``,
+        region: `jazira`,
+        syriacForms: [
+          `ܡܡܠܠܐ ܕܓܙܝ̈ܪܬܢܐ`,
+          `ܠܫܢܐ ܕܒܢܝ ܓܙܝܪܬܐ`,
+          `ܒܓܙܝܪܬܐ`,
+          `ܒܥܝܕܐ ܕܓܙܝ̈ܪܬܢܐ`
+        ],
+        arabicForms: [`أهل الجزيرة`],
+        lexicalNotes: [
+          `27:1 — <span class="syr" lang="syr">ܡܡܠܠܐ ܕܓܙܝ̈ܪܬܢܐ</span> (“speech of the Jazirans / Mesopotamians”)`,
+          `711:8 — <span class="arb" lang="ar">أهل الجزيرة</span> (“people of al-Jazīra”)`,
+          `835:9, 24 — <span class="syr" lang="syr">ܠܫܢܐ ܕܒܢܝ ܓܙܝܪܬܐ</span> (“dialect of the inhabitants of Gāzartā”)`,
+          `1104:10 — <span class="syr" lang="syr">ܒܥܝܕܐ ܕܓܙܝ̈ܪܬܢܐ</span> (contrasted with Babylonians)`
+        ],
+        citations: [`27:1`, `711:8`, `835:9`, `835:24`, `924:15`, `1104:10`],
+        historicalRegion: `Gāzartā / al-Jazīra (Upper Mesopotamia between the upper Tigris and Euphrates).`,
+        modernLocation: `Cizre / Nisibis / Upper Jazira (SE Turkey, NE Syria, NW Iraq)`,
+        lat: 37.18,
+        lng: 41.95,
+        hasAreaHalo: true,
+        editorialMeta: `Designates the Aramaic dialect of Upper Mesopotamia (Gāzartā / al-Jazīra). At column 1104:10, Duval draws attention to an explicit lexical contrast between Mesopotamian custom (<span class="syr" lang="syr">ܒܥܝܕܐ ܕܓܙܝ̈ܪܬܢܐ</span>) and Babylonian usage.`
+      },
+      {
+        id: `edessa`,
+        order: 12,
+        englishName: `Dialect of Edessa`,
+        latinName: `Dialectus Edessena`,
+        greekEquiv: ``,
+        region: `jazira`,
+        syriacForms: [
+          `ܡܡܠܠܐ ܕܐܘܪܗܝ`,
+          `ܠܫܢܐ ܐܘܪܗܝܐ`
+        ],
+        arabicForms: [],
+        lexicalNotes: [
+          `1755:4 — <span class="syr" lang="syr">ܡܡܠܠܐ ܕܐܘܪܗܝ</span> (“speech of Edessa”)`,
+          `2077:6 — <span class="syr" lang="syr">ܠܫܢܐ ܐܘܪܗܝܐ</span> (in <span class="syr" lang="syr">ܠܫܢܐ ܐܬܪܝܐ ܘܐܘܪܗܝܐ</span>)`,
+          `Section III (678:13) — <span class="syr" lang="syr">ܬܘܢܝܐ ܕܒܢܝ ܐܘܪܗܝ</span> (“Tales of the Edessenes”)`
+        ],
+        citations: [`1755:4`, `2077:6`],
+        historicalRegion: `Edessa (Urhāy) in Osroene, western Upper Mesopotamia.`,
+        modernLocation: `Şanlıurfa, Southeastern Turkey`,
+        lat: 37.16,
+        lng: 38.79,
+        hasAreaHalo: false,
+        editorialMeta: `Though Edessene Syriac formed the classical literary standard, Bar Bahlul cites specific colloquial or local Edessene expressions at 1755:4 and 2077:6. In Section III (Sources of the Lexicon), Duval additionally notes a popular-dialect collection cited at 678:13: “I found in one of the Tales of the Edessenes” (<span class="syr" lang="syr">ܘܐܫܟܚܬ ܒܚܕ ܡܢ ܬܘܢܝܐ ܕܒܢܝ ܐܘܪܗܝ</span>).`
+      },
+      {
+        id: `harran`,
+        order: 13,
+        englishName: `Dialect of Ḥarrān`,
+        latinName: `Dialectus Harranensis`,
+        greekEquiv: ``,
+        region: `jazira`,
+        syriacForms: [
+          `ܠܟܣܝܣ ܚܪܢܝܬܐ`,
+          `ܚܫܚܬܐ ܕܚܢܦܐ`
+        ],
+        arabicForms: [],
+        lexicalNotes: [
+          `1378:22 — <span class="syr" lang="syr">ܠܟܣܝܣ ܚܪܢܝܬܐ</span> (“a Ḥarrānian word/lexis”)`,
+          `1849:9 — <span class="syr" lang="syr">ܚܫܚܬܐ ܕܚܢܦܐ</span> (“usage of the pagans / Sabians”)`,
+          `Section III cross-ref: Book of the Ḥarrānenses (<span class="syr" lang="syr">ܟܬܒܐ ܕܚܪܢܝܐ</span>, 168:25; 507:11; 1037:23; 1226:7)`
+        ],
+        citations: [`1378:22`, `1849:9`],
+        historicalRegion: `City of Ḥarrān (ancient Carrhae) in Osroene.`,
+        modernLocation: `Harran, Şanlıurfa Province, Southeastern Turkey`,
+        lat: 36.86,
+        lng: 39.03,
+        hasAreaHalo: false,
+        editorialMeta: `Duval equates <span class="syr" lang="syr">ܠܟܣܝܣ ܚܪܢܝܬܐ</span> (“Ḥarrānian lexis”, 1378:22) with <span class="syr" lang="syr">ܚܫܚܬܐ ܕܚܢܦܐ</span> (“usage of the pagans”, 1849:9), cross-referencing the Book of the Ḥarrānenses (p. xvii). Because Ḥarrān preserved ancient pagan religious customs, Syriac Christians referred to its inhabitants as ḥanpē (<span class="syr" lang="syr">ܚܢܦܐ</span>), and Bar Hebraeus likewise cites the “book of the pagans.”`
+      },
+      {
+        id: `samosata`,
+        order: 14,
+        englishName: `Dialect of Samosata`,
+        latinName: `Dialectus Samosatae`,
+        greekEquiv: ``,
+        region: `levant`,
+        syriacForms: [],
+        arabicForms: [`لغة أهل شمشاط`],
+        lexicalNotes: [
+          `575:15 — <span class="arb" lang="ar">لغة أهل شمشاط</span> (“dialect of the people of Šimšāṭ / Samosata”)`
+        ],
+        citations: [`575:15`],
+        historicalRegion: `Samosata (Šimšāṭ) on the upper Euphrates in Commagene.`,
+        modernLocation: `Samsat (Atatürk Dam basin), Adıyaman Province, Turkey`,
+        lat: 37.58,
+        lng: 38.48,
+        hasAreaHalo: false,
+        editorialMeta: `Attested once in Section IV at column 575:15 under its Arabic designation <span class="arb" lang="ar">لغة أهل شمشاط</span> (lughat ahl Šimšāṭ). Samosata stood at an important upper Euphrates crossing northwest of Edessa.`
+      },
+      {
+        id: `syria`,
+        order: 15,
+        englishName: `Dialect of Syria`,
+        latinName: `Dialectus Syriae`,
+        greekEquiv: ``,
+        region: `levant`,
+        syriacForms: [],
+        arabicForms: [
+          `لغة الشام`,
+          `في الشام`,
+          `أهل الشام`
+        ],
+        lexicalNotes: [
+          `<span class="arb" lang="ar">لغة الشام</span> / <span class="arb" lang="ar">في الشام</span> / <span class="arb" lang="ar">أهل الشام</span> (“dialect of Syria / in Syria / people of Syria”)`,
+          `Fascicule I Preface (p. iv–v) — MS H Syrian Arabic pointing: <span class="arb" lang="ar">حِصرِم</span> pointed <span class="arb" lang="ar">حُصْرُم</span> (“grape juice”) at 67:3; 189:7; 191:2`
+        ],
+        citations: [`732:6`, `1917:10`, `1932:4`, `1965:6`],
+        historicalRegion: `Greater Syria (al-Shām / Western Aramaic and Levantine Arabic zone).`,
+        modernLocation: `Syria & Levant (Damascus / Mount Lebanon / Western Syria)`,
+        lat: 33.51,
+        lng: 36.29,
+        hasAreaHalo: true,
+        editorialMeta: `Cited four times in Section IV under Arabic labels referring to al-Shām. In the Preface to the First Fascicule (1888, pp. iv–v), Duval also remarks that vocalizations reflecting Syrian Arabic dialects appear in Western manuscripts such as Bodleian MS H (e.g., ḍamma written for kasra or fatḥa in <span class="arb" lang="ar">حُصْرُم</span> for <span class="arb" lang="ar">حِصرِم</span> “grape juice” at 67:3, 189:7, 191:2).`
+      },
+      {
+        id: `palestine`,
+        order: 16,
+        englishName: `Dialect of Palestine`,
+        latinName: `Dialectus Palaestinae`,
+        greekEquiv: ``,
+        region: `levant`,
+        syriacForms: [],
+        arabicForms: [],
+        lexicalNotes: [
+          `668:4 — cited solely as Dialectus Palaestinae (no vernacular phrase printed in Section IV)`
+        ],
+        citations: [`668:4`],
+        historicalRegion: `Palestine (Western Aramaic region).`,
+        modernLocation: `Historic Palestine / Southern Levant`,
+        lat: 31.78,
+        lng: 35.21,
+        hasAreaHalo: false,
+        editorialMeta: `The final entry in Duval’s Section IV inventory, recorded tersely as “Dialectus Palaestinae, 668, 4” immediately preceding his Section V codicological descriptions. Notably, column 668 also contains a citation of Bēt Āramayē usage just two lines later (668:6).`
+      }
+    ];
+
+    /* Compilation locus (Baghdad, c. 963 CE) */
+    const BAGHDAD_LOCUS = {
+      name: `Baghdad (Compilation Locus, c. 963 CE)`,
+      lat: 33.3152,
+      lng: 44.3661,
+      note: `“Arsacid Babylon, city of treasures, city of peace” — where Bar Bahlul compiled his Lexicon.`
+    };
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    const state = {
+      region: `all`,
+      scriptFilter: `all`,
+      search: ``,
+      selectedId: `tagrit-tirhan`,
+      catalogView: `cards`
+    };
+
+    let mapInstance = null;
+    let markerLayerGroup = null;
+    let haloLayerGroup = null;
+    let markersById = {};
+
+    /* Read CSS custom properties so JS map & chart styling strictly uses :root tokens */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* =========================================================================
+       FILTERING LOGIC
+       ========================================================================= */
+    function getFilteredDialects() {
+      const q = state.search.trim().toLowerCase();
+      return DIALECTS.filter(d => {
+        if (state.region !== `all` && d.region !== state.region) return false;
+        if (state.scriptFilter === `syriac` && d.syriacForms.length === 0) return false;
+        if (state.scriptFilter === `arabic` && d.arabicForms.length === 0) return false;
+        if (state.scriptFilter === `frequent` && d.citations.length < 5) return false;
+        if (q) {
+          const haystack = [
+            d.englishName,
+            d.latinName,
+            d.greekEquiv,
+            d.historicalRegion,
+            d.modernLocation,
+            d.editorialMeta,
+            REGIONS[d.region].label,
+            ...d.syriacForms,
+            ...d.arabicForms,
+            ...d.lexicalNotes,
+            ...d.citations
+          ].join(` `).replace(/<[^>]+>/g, ` `).toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    /* =========================================================================
+       MAP INITIALIZATION (Leaflet + Natural Earth 50m Vector Geometry)
+       ========================================================================= */
+    function initMap() {
+      const mapEl = document.getElementById(`dialect-map`);
+      if (!mapEl || typeof L === `undefined`) return;
+
+      mapInstance = L.map(`dialect-map`, {
+        center: [32.8, 42.5],
+        zoom: 5,
+        minZoom: 4,
+        maxZoom: 8,
+        scrollWheelZoom: false
+      });
+
+      mapInstance.attributionControl.setPrefix(false);
+      mapInstance.attributionControl.addAttribution(`Boundaries: Natural Earth 50m (public domain)`);
+
+      haloLayerGroup = L.layerGroup().addTo(mapInstance);
+      markerLayerGroup = L.layerGroup().addTo(mapInstance);
+
+      const landColor = getToken(`--map-land`);
+      const borderColor = getToken(`--map-border`);
+
+      fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json`)
+        .then(r => r.json())
+        .then(topo => {
+          const geo = topojson.feature(topo, topo.objects.countries);
+          L.geoJSON(geo, {
+            interactive: false,
+            style: {
+              fillColor: landColor,
+              fillOpacity: 1,
+              color: borderColor,
+              weight: 0.85
+            }
+          }).addTo(mapInstance);
+
+          /* Ensure basemap sits behind markers */
+          renderMapMarkers(true);
+          mapInstance.invalidateSize();
+        })
+        .catch(() => {
+          /* Fallback if offline: still render markers on container background */
+          renderMapMarkers(true);
+        });
+
+      /* Plot Baghdad compilation locus */
+      const locusIcon = L.divIcon({
+        className: `baghdad-locus-icon`,
+        html: `<div style="width:12px;height:12px;border:2px solid var(--on-surface);background:var(--background);transform:rotate(45deg);"></div>`,
+        iconSize: [12, 12],
+        iconAnchor: [6, 6]
+      });
+      L.marker([BAGHDAD_LOCUS.lat, BAGHDAD_LOCUS.lng], { icon: locusIcon, zIndexOffset: -50 })
+        .bindPopup(
+          `<strong style="font-family:var(--font-headline);">${BAGHDAD_LOCUS.name}</strong><br>` +
+          `<span style="font-size:0.85rem;color:var(--on-surface-variant);">${BAGHDAD_LOCUS.note}</span>`
+        )
+        .addTo(mapInstance);
+    }
+
+    function renderMapMarkers(fitRegionBounds) {
+      if (!mapInstance || !markerLayerGroup || !haloLayerGroup) return;
+
+      markerLayerGroup.clearLayers();
+      haloLayerGroup.clearLayers();
+      markersById = {};
+
+      const filtered = getFilteredDialects();
+      const inkColor = getToken(`--on-surface`);
+      const boundsCoords = [];
+
+      filtered.forEach(d => {
+        const regColor = getToken(REGIONS[d.region].colorToken);
+        const isSelected = d.id === state.selectedId;
+        const radius = isSelected ? 10 : Math.min(9, 5 + Math.floor(Math.sqrt(d.citations.length)));
+
+        /* Subtle broad-area ring for regional / macro-area dialects */
+        if (d.hasAreaHalo) {
+          L.circle([d.lat, d.lng], {
+            radius: 135000,
+            color: regColor,
+            weight: 1,
+            dashArray: `4 4`,
+            fillColor: regColor,
+            fillOpacity: isSelected ? 0.14 : 0.06,
+            interactive: false
+          }).addTo(haloLayerGroup);
+        }
+
+        if (isSelected) {
+          L.circleMarker([d.lat, d.lng], {
+            radius: radius + 6,
+            color: inkColor,
+            weight: 1.5,
+            fill: false,
+            interactive: false
+          }).addTo(haloLayerGroup);
+        }
+
+        const marker = L.circleMarker([d.lat, d.lng], {
+          radius: radius,
+          color: isSelected ? inkColor : getToken(`--background`),
+          weight: isSelected ? 2.5 : 1.5,
+          fillColor: regColor,
+          fillOpacity: 0.94
+        });
+
+        const syrLine = d.syriacForms.length
+          ? `<div class="syr" lang="syr" style="font-size:1.15rem;margin-top:4px;">${d.syriacForms[0]}</div>`
+          : ``;
+        const arbLine = !d.syriacForms.length && d.arabicForms.length
+          ? `<div class="arb" lang="ar" style="font-size:1rem;margin-top:4px;">${d.arabicForms[0]}</div>`
+          : ``;
+
+        marker.bindPopup(
+          `<div>` +
+          `<div style="font-family:var(--font-label);font-weight:700;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--secondary);">${REGIONS[d.region].label}</div>` +
+          `<strong style="font-family:var(--font-headline);font-size:1rem;">${d.order}. ${d.englishName}</strong>` +
+          `<div style="font-style:italic;font-size:0.85rem;color:var(--on-surface-variant);">${d.latinName}</div>` +
+          syrLine + arbLine +
+          `<div style="margin-top:6px;font-family:var(--font-label);font-weight:700;font-size:0.75rem;color:var(--primary);">${d.citations.length} citation${d.citations.length === 1 ? `` : `s`} · ${d.modernLocation}</div>` +
+          `</div>`
+        );
+
+        marker.on(`click`, function () {
+          selectDialect(d.id, false);
+        });
+
+        marker.addTo(markerLayerGroup);
+        markersById[d.id] = marker;
+        boundsCoords.push([d.lat, d.lng]);
+      });
+
+      if (fitRegionBounds && boundsCoords.length > 0) {
+        if (state.region === `all` && !state.search && state.scriptFilter === `all`) {
+          mapInstance.setView([32.6, 43.0], 5);
+        } else if (boundsCoords.length === 1) {
+          mapInstance.setView(boundsCoords[0], 6);
+        } else {
+          mapInstance.fitBounds(boundsCoords, { padding: [36, 36], maxZoom: 6 });
+        }
+      }
+    }
+
+    /* =========================================================================
+       RENDER INSPECTOR PANEL
+       ========================================================================= */
+    function renderInspector() {
+      const d = DIALECTS.find(item => item.id === state.selectedId) || DIALECTS[0];
+      if (!d) return;
+
+      const elRegion = document.getElementById(`insp-region-tag`);
+      const elTitle = document.getElementById(`insp-title`);
+      const elLatin = document.getElementById(`insp-latin`);
+      const elIndex = document.getElementById(`insp-index`);
+      const elScripts = document.getElementById(`insp-scripts`);
+      const elHist = document.getElementById(`insp-hist-region`);
+      const elMod = document.getElementById(`insp-modern`);
+      const elCoords = document.getElementById(`insp-coords`);
+      const elCiteHeading = document.getElementById(`insp-cite-heading`);
+      const elCites = document.getElementById(`insp-citations`);
+      const elEditorial = document.getElementById(`insp-editorial`);
+
+      if (elRegion) elRegion.textContent = REGIONS[d.region].label;
+      if (elTitle) elTitle.textContent = d.englishName;
+      if (elLatin) elLatin.textContent = d.latinName;
+      if (elIndex) elIndex.textContent = `${String(d.order).padStart(2, `0`)} / 16`;
+
+      if (elScripts) {
+        const blocks = [];
+        if (d.syriacForms.length) {
+          blocks.push(
+            `<div class="script-line">` +
+            `<span class="script-label">Syriac Forms</span>` +
+            `<span class="syr syriac-display" lang="syr">${d.syriacForms.join(` · `)}</span>` +
+            `</div>`
+          );
+        } else {
+          blocks.push(
+            `<div class="script-line">` +
+            `<span class="script-label">Syriac Forms</span>` +
+            `<span style="color:var(--on-surface-variant);font-style:italic;font-size:0.9rem;">None printed in § IV</span>` +
+            `</div>`
+          );
+        }
+
+        if (d.arabicForms.length) {
+          blocks.push(
+            `<div class="script-line">` +
+            `<span class="script-label">Arabic Designations</span>` +
+            `<span class="arb arabic-display" lang="ar">${d.arabicForms.join(` · `)}</span>` +
+            `</div>`
+          );
+        }
+
+        if (d.greekEquiv) {
+          blocks.push(
+            `<div class="script-line">` +
+            `<span class="script-label">Greek Parallels</span>` +
+            `<span class="grc" style="font-size:0.95rem;">${d.greekEquiv}</span>` +
+            `</div>`
+          );
+        }
+
+        if (d.lexicalNotes.length) {
+          const items = d.lexicalNotes.map(n => `<li>${n}</li>`).join(``);
+          blocks.push(
+            `<div style="margin-top:var(--space-xs);">` +
+            `<span class="script-label">Lexical Notes &amp; Examples</span>` +
+            `<ul style="margin:var(--space-xs) 0 0 0;padding-left:1.15rem;font-size:0.9rem;">${items}</ul>` +
+            `</div>`
+          );
+        }
+        elScripts.innerHTML = blocks.join(``);
+      }
+
+      if (elHist) elHist.textContent = d.historicalRegion;
+      if (elMod) elMod.textContent = d.modernLocation;
+      if (elCoords) elCoords.textContent = `${d.lat.toFixed(2)}° N, ${d.lng.toFixed(2)}° E (approx.)`;
+
+      if (elCiteHeading) {
+        elCiteHeading.textContent = `Lexicon Citations (${d.citations.length} Col. : Line Reference${d.citations.length === 1 ? `` : `s`})`;
+      }
+      if (elCites) {
+        elCites.innerHTML = d.citations.map(c => `<span class="col-cite">${c}</span>`).join(``);
+      }
+      if (elEditorial) {
+        elEditorial.innerHTML = `<span class="script-label" style="display:block;margin-bottom:var(--space-xs);">Editorial &amp; Historical Commentary</span>${d.editorialMeta}`;
+      }
+    }
+
+    /* =========================================================================
+       RENDER CATALOG (CARDS & TABLE) + FREQUENCY CHART
+       ========================================================================= */
+    function renderCatalog() {
+      const filtered = getFilteredDialects();
+      const statusEl = document.getElementById(`results-status`);
+      const cardsEl = document.getElementById(`catalog-cards`);
+      const tableWrap = document.getElementById(`catalog-table-wrap`);
+      const tableBody = document.getElementById(`catalog-table-body`);
+      const emptyEl = document.getElementById(`catalog-empty`);
+
+      if (statusEl) {
+        statusEl.textContent = `Showing ${filtered.length} of ${DIALECTS.length} dialects`;
+      }
+
+      if (filtered.length === 0) {
+        if (cardsEl) cardsEl.classList.add(`is-hidden`);
+        if (tableWrap) tableWrap.classList.add(`is-hidden`);
+        if (emptyEl) emptyEl.classList.remove(`is-hidden`);
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add(`is-hidden`);
+
+      if (state.catalogView === `cards`) {
+        if (cardsEl) cardsEl.classList.remove(`is-hidden`);
+        if (tableWrap) tableWrap.classList.add(`is-hidden`);
+      } else {
+        if (cardsEl) cardsEl.classList.add(`is-hidden`);
+        if (tableWrap) tableWrap.classList.remove(`is-hidden`);
+      }
+
+      if (cardsEl) {
+        cardsEl.innerHTML = filtered.map(d => {
+          const isSel = d.id === state.selectedId;
+          const syrHtml = d.syriacForms.length
+            ? `<span class="syr card-syr" lang="syr">${d.syriacForms.slice(0, 3).join(` · `)}</span>`
+            : `<span style="font-size:0.85rem;font-style:italic;color:var(--on-surface-variant);">No Syriac phrase printed in § IV</span>`;
+          const arbHtml = d.arabicForms.length
+            ? `<span class="arb card-arb" lang="ar">${d.arabicForms.slice(0, 2).join(` · `)}</span>`
+            : ``;
+
+          return `
+            <button type="button" class="dialect-card${isSel ? ` is-selected` : ``}" onclick="selectDialect('${d.id}', true)">
+              <div>
+                <div class="card-top">
+                  <span class="tag">${REGIONS[d.region].label}</span>
+                  <span class="card-num">No. ${String(d.order).padStart(2, `0`)}</span>
+                </div>
+                <h3 class="card-title">${d.englishName}</h3>
+                <p class="card-latin">${d.latinName}</p>
+              </div>
+              <div class="card-scripts">
+                ${syrHtml}
+                ${arbHtml}
+              </div>
+              <p class="card-summary">${d.modernLocation}</p>
+              <div class="card-footer">
+                <span class="card-cites">${d.citations.length} citation${d.citations.length === 1 ? `` : `s`} (${d.citations[0]}${d.citations.length > 1 ? `…` : ``})</span>
+                <span class="card-action">${isSel ? `Inspecting` : `Inspect →`}</span>
+              </div>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (tableBody) {
+        tableBody.innerHTML = filtered.map(d => {
+          const isSel = d.id === state.selectedId;
+          const syrCell = d.syriacForms.length
+            ? `<div class="syr" lang="syr" style="font-size:1.1rem;">${d.syriacForms[0]}</div>`
+            : ``;
+          const arbCell = d.arabicForms.length
+            ? `<div class="arb" lang="ar" style="font-size:0.95rem;color:var(--on-surface-variant);">${d.arabicForms[0]}</div>`
+            : ``;
+          const scriptFallback = (!syrCell && !arbCell)
+            ? `<span style="color:var(--on-surface-variant);font-style:italic;">Latin entry only</span>`
+            : ``;
+
+          return `
+            <tr class="${isSel ? `is-selected` : ``}" onclick="selectDialect('${d.id}', true)" tabindex="0" onkeydown="handleRowKey(event, '${d.id}')">
+              <td class="num">${String(d.order).padStart(2, `0`)}</td>
+              <td>
+                <strong>${d.englishName}</strong><br>
+                <span style="font-style:italic;color:var(--on-surface-variant);">${d.latinName}</span>
+              </td>
+              <td>${syrCell}${arbCell}${scriptFallback}</td>
+              <td><span class="tag">${REGIONS[d.region].label}</span></td>
+              <td>${d.modernLocation}</td>
+              <td class="num">${d.citations.length}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderCitationChart() {
+      const chartEl = document.getElementById(`citation-chart`);
+      if (!chartEl) return;
+
+      const sorted = [...DIALECTS].sort((a, b) => b.citations.length - a.citations.length || a.order - b.order);
+      const maxCites = sorted[0].citations.length;
+
+      chartEl.innerHTML = sorted.map(d => {
+        const pct = Math.max(4, Math.round((d.citations.length / maxCites) * 100));
+        const isSel = d.id === state.selectedId;
+        const barVar = REGIONS[d.region].colorToken;
+
+        return `
+          <button type="button" class="bar-row${isSel ? ` is-selected` : ``}" role="listitem" onclick="selectDialectFromChart('${d.id}')">
+            <span class="bar-name">${d.order}. ${d.englishName.replace(`Dialect of `, ``)}</span>
+            <span class="bar-track">
+              <span class="bar-fill" style="width:${pct}%;background-color:var(${barVar});"></span>
+            </span>
+            <span class="bar-count">${d.citations.length}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       INTERACTION HANDLERS (Hoisted function declarations)
+       ========================================================================= */
+    function selectDialectFromChart(id) {
+      const visible = getFilteredDialects();
+      if (!visible.some(item => item.id === id)) {
+        state.region = `all`;
+        state.scriptFilter = `all`;
+        state.search = ``;
+        const searchEl = document.getElementById(`search-input`);
+        const selectEl = document.getElementById(`script-filter`);
+        if (searchEl) searchEl.value = ``;
+        if (selectEl) selectEl.value = `all`;
+        [`all`, `babylonia`, `tigris`, `jazira`, `levant`].forEach(key => {
+          const btn = document.getElementById(`reg-${key}`);
+          if (btn) btn.setAttribute(`aria-pressed`, key === `all` ? `true` : `false`);
+        });
+      }
+      selectDialect(id, true);
+      const inspEl = document.getElementById(`inspector-pane`);
+      if (inspEl) inspEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function selectDialect(id, panMap) {
+      state.selectedId = id;
+      renderInspector();
+      renderCatalog();
+      renderCitationChart();
+      renderMapMarkers(false);
+
+      if (panMap && mapInstance) {
+        const d = DIALECTS.find(item => item.id === id);
+        if (d) {
+          mapInstance.panTo([d.lat, d.lng], { animate: true });
+          const marker = markersById[d.id];
+          if (marker) marker.openPopup();
+        }
+      }
+    }
+
+    function focusSelectedOnMap() {
+      const d = DIALECTS.find(item => item.id === state.selectedId);
+      if (!d || !mapInstance) return;
+      mapInstance.setView([d.lat, d.lng], 6, { animate: true });
+      const marker = markersById[d.id];
+      if (marker) marker.openPopup();
+      const mapEl = document.getElementById(`dialect-map`);
+      if (mapEl) mapEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function stepDialect(delta) {
+      const filtered = getFilteredDialects();
+      const list = filtered.length > 0 ? filtered : DIALECTS;
+      const idx = list.findIndex(d => d.id === state.selectedId);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+      selectDialect(list[nextIdx].id, true);
+    }
+
+    function setRegionFilter(regionId) {
+      state.region = regionId;
+      [`all`, `babylonia`, `tigris`, `jazira`, `levant`].forEach(key => {
+        const btn = document.getElementById(`reg-${key}`);
+        if (btn) btn.setAttribute(`aria-pressed`, key === regionId ? `true` : `false`);
+      });
+      ensureSelectedVisible();
+      renderCatalog();
+      renderInspector();
+      renderCitationChart();
+      renderMapMarkers(true);
+    }
+
+    function handleSearchInput(val) {
+      state.search = val;
+      ensureSelectedVisible();
+      renderCatalog();
+      renderInspector();
+      renderCitationChart();
+      renderMapMarkers(true);
+    }
+
+    function handleScriptFilter(val) {
+      state.scriptFilter = val;
+      ensureSelectedVisible();
+      renderCatalog();
+      renderInspector();
+      renderCitationChart();
+      renderMapMarkers(true);
+    }
+
+    function resetAllFilters() {
+      state.region = `all`;
+      state.scriptFilter = `all`;
+      state.search = ``;
+
+      const searchEl = document.getElementById(`search-input`);
+      const selectEl = document.getElementById(`script-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (selectEl) selectEl.value = `all`;
+
+      setRegionFilter(`all`);
+    }
+
+    function setCatalogView(mode) {
+      state.catalogView = mode;
+      const cardsBtn = document.getElementById(`view-cards-btn`);
+      const tableBtn = document.getElementById(`view-table-btn`);
+      if (cardsBtn) cardsBtn.setAttribute(`aria-pressed`, mode === `cards` ? `true` : `false`);
+      if (tableBtn) tableBtn.setAttribute(`aria-pressed`, mode === `table` ? `true` : `false`);
+      renderCatalog();
+    }
+
+    function handleRowKey(event, id) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectDialect(id, true);
+      }
+    }
+
+    function ensureSelectedVisible() {
+      const filtered = getFilteredDialects();
+      if (filtered.length > 0 && !filtered.some(d => d.id === state.selectedId)) {
+        state.selectedId = filtered[0].id;
+      }
+    }
+
+    /* =========================================================================
+       BOOT
+       ========================================================================= */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      const totalDialectsEl = document.getElementById(`kpi-dialects`);
+      const totalCitesEl = document.getElementById(`kpi-citations`);
+      if (totalDialectsEl) totalDialectsEl.textContent = String(DIALECTS.length);
+      if (totalCitesEl) {
+        const totalCites = DIALECTS.reduce((sum, d) => sum + d.citations.length, 0);
+        totalCitesEl.textContent = String(totalCites);
+      }
+
+      renderInspector();
+      renderCatalog();
+      renderCitationChart();
+      initMap();
+    });
+  </script>
+</body>
+</html>
