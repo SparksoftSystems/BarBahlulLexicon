@@ -1167,6 +1167,9 @@
       <div>
         <strong>Cartography:</strong> Natural Earth 1:50m public-domain vector geometry via world-atlas; coordinates represent approximate historical centers of the attested regions.
       </div>
+      <div>
+        © <span id="copyright-year"></span> MIMALT: Makaru Institute for Modern Assyrian Language Technologies. An Initiative by <a href="https://sparksoftsystems.com">Sparksoft Systems</a>
+      </div>
     </footer>
   </main>
 
@@ -2189,6 +2192,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
       renderInspector();
       renderCatalogCards();
       renderMatrixTable();
